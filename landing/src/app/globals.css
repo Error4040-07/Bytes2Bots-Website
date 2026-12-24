@@ -1,42 +1,371 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
-  --background: #ffffff;
-  --foreground: #14181f;
-  --muted: #555e6b;
-  --surface: #eef1f4;
-  --line: #d5dae0;
-  --accent: #14181f;
+  color-scheme: light;
+  --paper: #f7f6f2;
+  --surface: #ffffff;
+  --ink: #171a1d;
+  --ink-soft: #2b3036;
+  --muted: #5f686f;
+  --faint: #9aa1a7;
+  --line: #e3e1d8;
+  --line-strong: #cfccbf;
+  --accent: #df4a12;
+  --accent-hover: #c53f0e;
   --on-accent: #ffffff;
-}
+  --coal: #15171a;
+  --coal-line: #2b2e33;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #101317;
-    --foreground: #eceff2;
-    --muted: #a3acb8;
-    --surface: #1b2027;
-    --line: #303741;
-    --accent: #eceff2;
-    --on-accent: #101317;
-  }
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
+  --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--on-accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-coal: var(--coal);
+  --color-coal-line: var(--coal-line);
+  /* Inter for body text — mono-styled labels use Inter with wide tracking. */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-inter);
+  /* Bold Roboto for headings and the navbar. */
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-inter), sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Buttons: instant press feedback, restrained hover */
+.btn {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    filter 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+/* Primary buttons: vertical red-to-orange gradient, soft stacked shadow */
+.btn-gradient {
+  background-image: linear-gradient(
+    0deg,
+    rgb(214, 0, 0) 0%,
+    rgb(255, 82, 48) 100%
+  );
+  background-color: transparent;
+  border-radius: 100px;
+  box-shadow:
+    rgba(0, 0, 0, 0.1) 0px 1px 1px 0px,
+    rgba(0, 0, 0, 0.05) 0px 2px 4px 0px,
+    rgba(255, 255, 255, 0.45) 0px 0.5px 0px 0px inset;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gradient:hover {
+    filter: brightness(1.06);
+  }
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-lift:hover {
+    transform: translateY(-1px);
+  }
+  .btn-lift:active {
+    transform: translateY(0) scale(0.97);
+  }
+}
+
+/* Nav link underline that grows from the left */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Scroll reveal: fades/slides in once when it enters the viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile menu: scales in from its trigger corner, never from nothing */
+.menu-panel {
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: top right;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.menu-panel[data-closed] {
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+/* Card hover feedback (fine pointers only) */
+.card-lift {
+  transition:
+    transform 200ms var(--ease-out),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+  }
+}
+
+/* Copy-button label swap: brief blur bridges the crossfade */
+.label-swap {
+  transition:
+    filter 150ms ease,
+    opacity 150ms ease;
+}
+
+.label-swap[data-swapping] {
+  filter: blur(2px);
+  opacity: 0.6;
+}
+
+/* Navbar: flat bar at the top, morphs into a floating rounded pill on scroll */
+.nav-bar {
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding-inline: 4px;
+  background-color: transparent;
+  transition:
+    margin-top 280ms var(--ease-out),
+    padding 280ms var(--ease-out),
+    border-radius 280ms var(--ease-out),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 280ms var(--ease-out);
+}
+
+.nav-bar.is-scrolled {
+  margin-top: 12px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  border-color: var(--line);
+  background-color: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px -16px rgba(23, 26, 29, 0.28);
+}
+
+/* Hero load-in: headline lines slide up from behind a mask */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.14em 0;
+  margin: -0.14em 0;
+}
+
+.line-inner {
+  display: block;
+  transform: translateY(115%);
+  animation: line-up 640ms var(--ease-out) forwards;
+  animation-delay: var(--line-delay, 0ms);
+}
+
+@keyframes line-up {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Hero load-in: supporting blocks rise and fade, staggered via --rise-delay */
+.rise {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: rise 560ms var(--ease-out) forwards;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pencil underline: stays hidden (fill backwards) until its delay elapses,
+   then draws itself in beneath "build it" after the headline has settled */
+.scribble-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: scribble-draw 600ms var(--ease-out) both;
+  animation-delay: var(--scribble-delay, 1050ms);
+}
+
+@keyframes scribble-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hero meta marquee: content loops seamlessly, fades out at both edges */
+.marquee {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.marquee-track {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Rules rows: no hairlines — a soft surface and a small sideways drift on hover */
+.rule-row {
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rule-row:hover {
+    transform: translateX(4px);
+    background-color: var(--surface);
+  }
+}
+
+/* Photo-plate icon: lifts on hover, fine pointers only */
+.plate-icon {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .plate-icon {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn,
+  .btn-lift,
+  .card-lift,
+  .rule-row,
+  .plate-icon,
+  .menu-panel,
+  .nav-bar,
+  .nav-link::after {
+    transition-duration: 0.01ms;
+  }
+  .line-inner,
+  .rise {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .scribble-path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 150ms ease;
+  }
+  .label-swap {
+    transition: none;
+  }
 }
