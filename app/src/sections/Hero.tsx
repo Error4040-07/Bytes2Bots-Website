@@ -12,7 +12,7 @@ export function Hero() {
     <section className={`${container} relative pt-16 pb-16 text-center sm:pt-24 sm:pb-20`}>
       <DotGrid />
       <div className="relative">
-      <h1 className="text-[54px] leading-[1.05] font-extrabold tracking-[-0.02em] sm:text-7xl lg:text-[92px]">
+      <h1 className="text-[54px] leading-[0.95] font-extrabold tracking-[-0.02em] sm:text-7xl lg:text-[92px]">
         <span className="line-mask">
           <span
             className="line-inner"
