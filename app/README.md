@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bytes2Bots
 
-## Getting Started
+Public landing page plus Firebase-backed auth for Bytes2Bots — a two-round
+college robotics challenge (quiz, then build) hosted by IEEE RAS at LNMIIT
+for Plinth Fest. This is the single deployable Next.js app (Vercel root
+directory: `app/`); it combines the former `landing/` page with the Firebase
+backend that previously lived here alone.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in Firebase values for login/admin
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> Working in WSL? Use the Linux Node/npm (`/usr/bin/node`), not the Windows
+> install — the Windows binary resolves project paths incorrectly and
+> installs win32 native binaries that break the Linux build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+| --- | --- |
+| All event copy (name, rounds, rules, contacts, categories) | `src/content.ts` |
+| Page composition (section order) | `src/app/page.tsx` |
+| Sections | `src/sections/` — Hero, Format, Rules, RegisterCta, Contact |
+| Shared components | `src/components/` — Header, Footer, DotGrid, PhotoPlate, Reveal, SectionHeading, CopyControl, Icons |
+| Login UI | `src/components/LoginForm.tsx`, `src/app/login/page.tsx` |
+| Auth API routes (participant + admin OAuth) | `src/app/api/auth/` |
+| Server auth/session/roles + Firebase Admin | `src/lib/auth/`, `src/lib/firebase/admin.ts`, `src/lib/env.ts` |
+| Firebase client (admin Google popup) | `src/lib/firebase-client.ts` |
+| Firestore rules | `firestore.rules` |
+| Design tokens (colours, easings) + motion CSS | `src/app/globals.css` |
+| Shared class strings (container, buttons) | `src/components/styles.ts` |
+| Fonts (Inter body, Roboto headings/nav, JetBrains Mono labels) | `src/app/layout.tsx` |
 
-## Learn More
+Routes: `/` is the landing page and `/login` is the real participant/admin
+login. The CTAs also point at `/register`, which is not implemented yet
+(registration is a separate feature) and currently returns 404.
 
-To learn more about Next.js, take a look at the following resources:
+## Before launch — fill in the placeholders
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Text in `[brackets]` in `src/content.ts` is placeholder. Still to supply:
+event dates, team size, Round 01 mode/duration, Round 02 build-session
+duration, judging criteria, category briefs/constraints/scoring, rules
+details, contact email/phone. Replace the hero `PhotoPlate` contents with a
+real event photo once one exists (swap the placeholder block for an `<img>`).
