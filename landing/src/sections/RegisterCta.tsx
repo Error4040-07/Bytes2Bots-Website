@@ -9,7 +9,7 @@ export function RegisterCta() {
     <section className={`${container} pb-16 sm:pb-24`} aria-labelledby="register-heading">
       <Reveal>
         <div className="overflow-hidden rounded-3xl bg-coal px-6 py-12 text-paper sm:px-10 sm:py-16">
-          <p className="text-[11px] font-semibold tracking-[0.18em] text-white/45 uppercase">
+          <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-white/45 uppercase">
             Registration
           </p>
           <h2

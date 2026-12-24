@@ -10,7 +10,7 @@ function RoundCard({ round }: { round: Round }) {
   const dark = round.dark;
   return (
     <article
-      className={`card-lift relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 sm:p-8 ${
+      className={`card-lift group relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 sm:p-8 ${
         dark
           ? "border-coal bg-coal text-paper"
           : "border-line bg-surface text-ink"
@@ -25,8 +25,23 @@ function RoundCard({ round }: { round: Round }) {
         {round.index}
       </span>
 
+      {[
+        "top-3 left-3 border-t-2 border-l-2",
+        "top-3 right-3 border-t-2 border-r-2",
+        "bottom-3 left-3 border-b-2 border-l-2",
+        "bottom-3 right-3 border-b-2 border-r-2",
+      ].map((position) => (
+        <span
+          key={position}
+          aria-hidden="true"
+          className={`pointer-events-none absolute h-4 w-4 transition-colors duration-200 group-hover:border-accent ${position} ${
+            dark ? "border-white/25" : "border-ink/20"
+          }`}
+        />
+      ))}
+
       <p
-        className={`text-[11px] font-semibold tracking-[0.18em] uppercase ${
+        className={`font-mono text-[11px] font-medium tracking-[0.08em] uppercase ${
           dark ? "text-white/50" : "text-muted"
         }`}
       >
@@ -52,7 +67,7 @@ function RoundCard({ round }: { round: Round }) {
             }`}
           >
             <dt
-              className={`text-[11px] font-semibold tracking-[0.14em] uppercase ${
+              className={`font-mono text-[11px] font-medium tracking-[0.04em] uppercase ${
                 dark ? "text-white/45" : "text-faint"
               }`}
             >

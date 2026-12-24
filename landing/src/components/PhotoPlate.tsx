@@ -8,21 +8,14 @@ const corners = [
 ];
 
 /**
- * Framed plate for a real event photo. Graph-paper ground, crop marks in the
- * corners and a spec-style caption — swap the placeholder contents for an
- * <img> when photography exists.
+ * Framed plate for a real event photo. Crop marks in the corners and a
+ * spec-style caption — swap the placeholder contents for an <img> when
+ * photography exists.
  */
 export function PhotoPlate() {
   return (
     <figure className="group overflow-hidden rounded-[28px] border border-line-strong bg-surface text-left shadow-[0_32px_70px_-36px_rgba(23,26,29,0.35)] transition-colors duration-200 hover:border-ink/35">
-      <div
-        className="relative flex aspect-[4/3] items-center justify-center sm:aspect-[16/8]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(23,26,29,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,26,29,0.055) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      >
+      <div className="relative flex aspect-[4/3] items-center justify-center sm:aspect-[16/8]">
         {corners.map((position) => (
           <span
             key={position}
@@ -31,7 +24,7 @@ export function PhotoPlate() {
           />
         ))}
 
-        <span className="absolute top-5 left-1/2 -translate-x-1/2 text-[11px] font-semibold tracking-[0.14em] whitespace-nowrap text-faint uppercase sm:left-6 sm:translate-x-0">
+        <span className="absolute top-5 left-1/2 -translate-x-1/2 font-mono text-[11px] font-medium tracking-[0.04em] whitespace-nowrap text-faint uppercase sm:left-6 sm:translate-x-0">
           Fig. 01 — Previous edition
         </span>
 
@@ -53,7 +46,7 @@ export function PhotoPlate() {
         <span className="text-sm text-muted">
           Round 02 in action — teams building to the brief.
         </span>
-        <span className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
+        <span className="font-mono text-[11px] font-medium tracking-[0.04em] text-faint uppercase">
           1600 × 900 recommended
         </span>
       </figcaption>

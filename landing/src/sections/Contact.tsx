@@ -23,7 +23,7 @@ export function Contact() {
             const isPlaceholder = contact.value.startsWith("[");
             return (
               <div key={contact.label} className="bg-surface p-6">
-                <dt className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
+                <dt className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.04em] text-faint uppercase">
                   <Icon className="h-4 w-4" />
                   {contact.label}
                 </dt>

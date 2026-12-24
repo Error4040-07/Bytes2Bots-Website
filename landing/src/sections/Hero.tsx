@@ -6,46 +6,34 @@ import { ArrowRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { accentBtn, container, ghostBtn } from "@/components/styles";
 
-/** "build it" with a pencil underline drawn underneath it on load. */
+/** "build it" with a circuit-trace underline that draws in on load. */
 function BuildIt() {
   return (
     <span className="relative inline-block px-[0.04em]">
       build it
       <svg
-        viewBox="0 0 220 24"
+        viewBox="0 0 220 28"
         preserveAspectRatio="none"
         aria-hidden="true"
         className="pointer-events-none absolute"
         style={{
           left: "-1%",
-          bottom: "-0.14em",
+          bottom: "-0.12em",
           width: "102%",
-          height: "0.2em",
+          height: "0.22em",
           overflow: "visible",
         }}
       >
         <path
-          d="M4 13 C60 7 150 6 216 11"
+          d="M4 16 H192 L206 9 H216"
           fill="none"
-          stroke="#7c3aed"
-          strokeWidth="7"
-          strokeLinecap="round"
+          stroke="#2563eb"
+          strokeWidth="4"
+          strokeLinecap="square"
           vectorEffect="non-scaling-stroke"
           pathLength={100}
           className="scribble-path"
           style={{ "--scribble-delay": "1050ms" } as CSSProperties}
-        />
-        <path
-          d="M14 19 C70 14 140 13 196 17"
-          fill="none"
-          stroke="#7c3aed"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-          opacity={0.45}
-          pathLength={100}
-          className="scribble-path"
-          style={{ "--scribble-delay": "1500ms" } as CSSProperties}
         />
       </svg>
     </span>
@@ -54,9 +42,11 @@ function BuildIt() {
 
 export function Hero() {
   return (
-    <section className={`${container} pt-16 pb-16 text-center sm:pt-24 sm:pb-20`}>
+    <section className={`${container} relative pt-16 pb-16 text-center sm:pt-24 sm:pb-20`}>
+      <div aria-hidden="true" className="circuitboard-bg pointer-events-none absolute inset-0" />
+      <div className="relative">
       <p
-        className="rise flex items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-muted uppercase"
+        className="rise flex items-center justify-center gap-3 font-mono text-[11px] font-medium tracking-[0.08em] text-muted uppercase"
         style={{ "--rise-delay": "0ms" } as CSSProperties}
       >
         <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
@@ -123,7 +113,7 @@ export function Hero() {
                 aria-hidden={i >= heroMeta.length}
                 className="flex items-center gap-3 px-6 whitespace-nowrap"
               >
-                <span className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
+                <span className="font-mono text-[11px] font-medium tracking-[0.04em] text-faint uppercase">
                   {item.label}
                 </span>
                 <span className="text-[17px] font-semibold tracking-tight text-ink">
@@ -138,6 +128,7 @@ export function Hero() {
           </div>
         </div>
       </Reveal>
+      </div>
     </section>
   );
 }

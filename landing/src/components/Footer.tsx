@@ -9,7 +9,7 @@ export function Footer() {
       >
         <div>
           <p className="font-display text-base font-extrabold tracking-tight">{site.name}</p>
-          <p className="mt-1 text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
+          <p className="mt-1 font-mono text-[11px] font-medium tracking-[0.04em] text-faint uppercase">
             {site.eyebrow}
           </p>
         </div>

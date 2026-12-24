@@ -10,8 +10,8 @@
   --faint: #9aa1a7;
   --line: #e3e1d8;
   --line-strong: #cfccbf;
-  --accent: #df4a12;
-  --accent-hover: #c53f0e;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
   --on-accent: #ffffff;
   --coal: #15171a;
   --coal-line: #2b2e33;
@@ -34,9 +34,9 @@
   --color-on-accent: var(--on-accent);
   --color-coal: var(--coal);
   --color-coal-line: var(--coal-line);
-  /* Inter for body text — mono-styled labels use Inter with wide tracking. */
+  /* Inter for body text; JetBrains Mono for technical labels and specs. */
   --font-sans: var(--font-inter);
-  --font-mono: var(--font-inter);
+  --font-mono: var(--font-mono);
   /* Bold Roboto for headings and the navbar. */
   --font-display: var(--font-display);
 }
@@ -79,12 +79,12 @@ h3 {
     color 180ms ease;
 }
 
-/* Primary buttons: vertical red-to-orange gradient, soft stacked shadow */
+/* Primary buttons: vertical blue gradient, soft stacked shadow */
 .btn-gradient {
   background-image: linear-gradient(
     0deg,
-    rgb(214, 0, 0) 0%,
-    rgb(255, 82, 48) 100%
+    rgb(29, 78, 216) 0%,
+    rgb(59, 130, 246) 100%
   );
   background-color: transparent;
   border-radius: 100px;
@@ -220,6 +220,23 @@ h3 {
   box-shadow: 0 12px 32px -16px rgba(23, 26, 29, 0.28);
 }
 
+/* Circuitboard tile behind the hero: 45-degree jog traces, vias and pads,
+   seamlessly repeating, masked to fade out toward the edges */
+.circuitboard-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23171a1d' stroke-opacity='0.07' stroke-width='1.5'%3E%3Cpath d='M0 40H64L80 56L96 40H160'/%3E%3Cpath d='M40 0V64L56 80L40 96V160'/%3E%3Cpath d='M0 120H48'/%3E%3Cpath d='M120 64V104'/%3E%3Ccircle cx='56' cy='120' r='4'/%3E%3Crect x='116' y='108' width='8' height='8'/%3E%3Cg fill='%23171a1d' stroke='none' fill-opacity='0.1'%3E%3Ccircle cx='64' cy='40' r='2.5'/%3E%3Ccircle cx='80' cy='56' r='2.5'/%3E%3Ccircle cx='96' cy='40' r='2.5'/%3E%3Ccircle cx='40' cy='64' r='2.5'/%3E%3Ccircle cx='56' cy='80' r='2.5'/%3E%3Ccircle cx='120' cy='64' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 38%,
+    black 30%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 38%,
+    black 30%,
+    transparent 78%
+  );
+}
+
 /* Hero load-in: headline lines slide up from behind a mask */
 .line-mask {
   display: block;
@@ -231,7 +248,10 @@ h3 {
 .line-inner {
   display: block;
   transform: translateY(115%);
-  animation: line-up 640ms var(--ease-out) forwards;
+  animation-name: line-up;
+  animation-duration: 640ms;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: forwards;
   animation-delay: var(--line-delay, 0ms);
 }
 
@@ -245,7 +265,10 @@ h3 {
 .rise {
   opacity: 0;
   transform: translateY(16px);
-  animation: rise 560ms var(--ease-out) forwards;
+  animation-name: rise;
+  animation-duration: 560ms;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: forwards;
   animation-delay: var(--rise-delay, 0ms);
 }
 
@@ -256,21 +279,31 @@ h3 {
   }
 }
 
-/* Pencil underline: stays hidden (fill backwards) until its delay elapses,
-   then draws itself in beneath "build it" after the headline has settled */
+/* Circuit-trace underline: hidden (opacity 0 + dashoffset 100, also applied
+   backwards through the delay) until its delay elapses, then draws in
+   left-to-right beneath "build it" once the headline has settled. */
 .scribble-path {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: scribble-draw 600ms var(--ease-out) both;
+  opacity: 0;
+  animation-name: scribble-draw;
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
   animation-delay: var(--scribble-delay, 1050ms);
 }
 
 @keyframes scribble-draw {
-  from {
+  0% {
     stroke-dashoffset: 100;
+    opacity: 0;
   }
-  to {
+  12% {
+    opacity: 1;
+  }
+  100% {
     stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 
@@ -355,6 +388,7 @@ h3 {
   }
   .scribble-path {
     stroke-dashoffset: 0;
+    opacity: 1;
     animation: none;
   }
   .marquee-track {

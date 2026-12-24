@@ -26,7 +26,7 @@ export function Photos() {
                 <span className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5">
                   <ImageIcon />
                 </span>
-                <span className="text-[11px] font-semibold tracking-[0.14em] uppercase">
+                <span className="font-mono text-[11px] font-medium tracking-[0.04em] uppercase">
                   {photo.label} — {photo.note}
                 </span>
               </span>

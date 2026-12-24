@@ -10,8 +10,8 @@ type SectionHeadingProps = {
 export function SectionHeading({ index, eyebrow, title, intro }: SectionHeadingProps) {
   return (
     <Reveal>
-      <p className="flex items-center gap-3 text-[11px] font-semibold tracking-[0.18em] text-muted uppercase">
-        <span className="text-accent">{index}</span>
+      <p className="flex items-center gap-3 font-mono text-[11px] font-medium tracking-[0.08em] text-muted uppercase">
+        <span className="text-accent">[{index}]</span>
         <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
         {eyebrow}
       </p>
