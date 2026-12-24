@@ -1,4 +1,4 @@
-import { rounds } from "@/content";
+import { categories, rounds } from "@/content";
 import { ArrowRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -42,7 +42,7 @@ function RoundCard({ round }: { round: Round }) {
 
       <p
         className={`font-mono text-[11px] font-medium tracking-[0.08em] uppercase ${
-          dark ? "text-white/50" : "text-muted"
+          dark ? "text-white/60" : "text-muted"
         }`}
       >
         {round.tag}
@@ -68,7 +68,7 @@ function RoundCard({ round }: { round: Round }) {
           >
             <dt
               className={`font-mono text-[11px] font-medium tracking-[0.04em] uppercase ${
-                dark ? "text-white/45" : "text-faint"
+                dark ? "text-white/60" : "text-faint"
               }`}
             >
               {spec.label}
@@ -113,6 +113,38 @@ export function Format() {
           <RoundCard round={rounds[1]} />
         </Reveal>
       </div>
+
+      <Reveal delay={60}>
+        <p className="mt-14 flex items-center gap-3 font-mono text-[11px] font-medium tracking-[0.08em] text-muted uppercase">
+          <span className="text-accent">Round 02</span>
+          <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
+          Categories
+        </p>
+      </Reveal>
+
+      <div className="mt-6 grid gap-5 sm:grid-cols-3">
+        {categories.map((category, i) => (
+          <Reveal key={category.name} delay={i * 70}>
+            <article className="card-lift h-full rounded-2xl border border-line bg-surface p-6">
+              <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-accent uppercase">
+                Cat. {category.index}
+              </p>
+              <h3 className="mt-2.5 text-xl font-bold tracking-tight">
+                {category.name}
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">
+                {category.text}
+              </p>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal delay={60}>
+        <p className="mt-5 font-mono text-[11px] font-medium tracking-[0.04em] text-faint uppercase">
+          Category briefs, constraints and scoring — [TBD]
+        </p>
+      </Reveal>
     </section>
   );
 }

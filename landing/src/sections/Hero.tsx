@@ -1,60 +1,18 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { heroMeta, routes, site } from "@/content";
+import { DotGrid } from "@/components/DotGrid";
 import { PhotoPlate } from "@/components/PhotoPlate";
 import { ArrowRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { accentBtn, container, ghostBtn } from "@/components/styles";
 
-/** "build it" with a circuit-trace underline that draws in on load. */
-function BuildIt() {
-  return (
-    <span className="relative inline-block px-[0.04em]">
-      build it
-      <svg
-        viewBox="0 0 220 28"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="pointer-events-none absolute"
-        style={{
-          left: "-1%",
-          bottom: "-0.12em",
-          width: "102%",
-          height: "0.22em",
-          overflow: "visible",
-        }}
-      >
-        <path
-          d="M4 16 H192 L206 9 H216"
-          fill="none"
-          stroke="#2563eb"
-          strokeWidth="4"
-          strokeLinecap="square"
-          vectorEffect="non-scaling-stroke"
-          pathLength={100}
-          className="scribble-path"
-          style={{ "--scribble-delay": "1050ms" } as CSSProperties}
-        />
-      </svg>
-    </span>
-  );
-}
-
 export function Hero() {
   return (
     <section className={`${container} relative pt-16 pb-16 text-center sm:pt-24 sm:pb-20`}>
-      <div aria-hidden="true" className="circuitboard-bg pointer-events-none absolute inset-0" />
+      <DotGrid />
       <div className="relative">
-      <p
-        className="rise flex items-center justify-center gap-3 font-mono text-[11px] font-medium tracking-[0.08em] text-muted uppercase"
-        style={{ "--rise-delay": "0ms" } as CSSProperties}
-      >
-        <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
-        {site.eyebrow} · {site.edition}
-        <span aria-hidden="true" className="h-px w-10 bg-line-strong" />
-      </p>
-
-      <h1 className="mt-7 text-[54px] leading-[1.05] font-extrabold tracking-[-0.02em] sm:text-7xl lg:text-[92px]">
+      <h1 className="text-[54px] leading-[1.05] font-extrabold tracking-[-0.02em] sm:text-7xl lg:text-[92px]">
         <span className="line-mask">
           <span
             className="line-inner"
@@ -68,7 +26,17 @@ export function Hero() {
             className="line-inner"
             style={{ "--line-delay": "190ms" } as CSSProperties}
           >
-            Then <BuildIt />.
+            Then{" "}
+            <span
+              className="bg-clip-text text-transparent"
+              style={{
+                backgroundImage:
+                  "linear-gradient(0deg, rgb(29, 78, 216) 0%, rgb(59, 130, 246) 100%)",
+              }}
+            >
+              build
+            </span>{" "}
+            it.
           </span>
         </span>
       </h1>
@@ -86,7 +54,7 @@ export function Hero() {
       >
         <Link href={routes.register} prefetch={false} className={accentBtn}>
           Register your team
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="btn-arrow h-4 w-4" />
         </Link>
         <Link href={routes.login} prefetch={false} className={ghostBtn}>
           Log in
@@ -104,7 +72,7 @@ export function Hero() {
         <div
           role="img"
           className="marquee mt-16 overflow-hidden border-y border-line py-5"
-          aria-label="Format: 2 rounds. Round 01, The Quiz. Round 02, Build and Run. Team size to be determined."
+          aria-label="Format: 2 rounds. Round 01, The Quiz. Round 02, Build and Run. Hosted by IEEE RAS, LNMIIT. Team size to be determined."
         >
           <div className="marquee-track flex w-max items-center">
             {[...heroMeta, ...heroMeta].map((item, i) => (

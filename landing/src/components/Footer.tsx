@@ -10,7 +10,7 @@ export function Footer() {
         <div>
           <p className="font-display text-base font-extrabold tracking-tight">{site.name}</p>
           <p className="mt-1 font-mono text-[11px] font-medium tracking-[0.04em] text-faint uppercase">
-            {site.eyebrow}
+            {site.host} · {site.fest}
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-2">

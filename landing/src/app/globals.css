@@ -7,11 +7,12 @@
   --ink: #171a1d;
   --ink-soft: #2b3036;
   --muted: #5f686f;
-  --faint: #9aa1a7;
+  --faint: #6a727a;
   --line: #e3e1d8;
   --line-strong: #cfccbf;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
+  --accent-bright: #7db4ff;
   --on-accent: #ffffff;
   --coal: #15171a;
   --coal-line: #2b2e33;
@@ -31,6 +32,7 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-bright: var(--accent-bright);
   --color-on-accent: var(--on-accent);
   --color-coal: var(--coal);
   --color-coal-line: var(--coal-line);
@@ -103,6 +105,20 @@ h3 {
 
 .btn:active {
   transform: scale(0.97);
+}
+
+/* Arrow icons inside CTAs nudge in their travel direction on hover */
+.btn-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .btn-arrow {
+    transform: translateX(2px);
+  }
+  .btn:hover .btn-arrow-diagonal {
+    transform: translate(2px, -2px);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -195,36 +211,30 @@ h3 {
   opacity: 0.6;
 }
 
-/* Navbar: flat bar at the top, morphs into a floating rounded pill on scroll */
+/* Navbar: flat bar at the top, morphs into a floating rounded pill on scroll.
+   Only transform/color/shadow change — no layout-shifting padding or margin. */
 .nav-bar {
   border: 1px solid transparent;
-  border-radius: 0;
-  padding-inline: 4px;
+  border-radius: 999px;
+  padding-inline: 14px;
   background-color: transparent;
   transition:
-    margin-top 280ms var(--ease-out),
-    padding 280ms var(--ease-out),
-    border-radius 280ms var(--ease-out),
+    transform 280ms var(--ease-out),
     background-color 240ms ease,
     border-color 240ms ease,
     box-shadow 280ms var(--ease-out);
 }
 
 .nav-bar.is-scrolled {
-  margin-top: 12px;
-  padding-inline: 14px;
-  border-radius: 999px;
+  transform: translateY(12px);
   border-color: var(--line);
   background-color: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: blur(10px);
   box-shadow: 0 12px 32px -16px rgba(23, 26, 29, 0.28);
 }
 
-/* Circuitboard tile behind the hero: 45-degree jog traces, vias and pads,
-   seamlessly repeating, masked to fade out toward the edges */
-.circuitboard-bg {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%23171a1d' stroke-opacity='0.07' stroke-width='1.5'%3E%3Cpath d='M0 40H64L80 56L96 40H160'/%3E%3Cpath d='M40 0V64L56 80L40 96V160'/%3E%3Cpath d='M0 120H48'/%3E%3Cpath d='M120 64V104'/%3E%3Ccircle cx='56' cy='120' r='4'/%3E%3Crect x='116' y='108' width='8' height='8'/%3E%3Cg fill='%23171a1d' stroke='none' fill-opacity='0.1'%3E%3Ccircle cx='64' cy='40' r='2.5'/%3E%3Ccircle cx='80' cy='56' r='2.5'/%3E%3Ccircle cx='96' cy='40' r='2.5'/%3E%3Ccircle cx='40' cy='64' r='2.5'/%3E%3Ccircle cx='56' cy='80' r='2.5'/%3E%3Ccircle cx='120' cy='64' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 160px 160px;
+/* Dot grid behind the hero: masked to fade out toward the edges */
+.dotgrid-mask {
   -webkit-mask-image: radial-gradient(
     ellipse 75% 65% at 50% 38%,
     black 30%,
@@ -276,34 +286,6 @@ h3 {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-/* Circuit-trace underline: hidden (opacity 0 + dashoffset 100, also applied
-   backwards through the delay) until its delay elapses, then draws in
-   left-to-right beneath "build it" once the headline has settled. */
-.scribble-path {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  opacity: 0;
-  animation-name: scribble-draw;
-  animation-duration: 600ms;
-  animation-timing-function: var(--ease-out);
-  animation-fill-mode: both;
-  animation-delay: var(--scribble-delay, 1050ms);
-}
-
-@keyframes scribble-draw {
-  0% {
-    stroke-dashoffset: 100;
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 1;
   }
 }
 
@@ -371,6 +353,7 @@ h3 {
     scroll-behavior: auto;
   }
   .btn,
+  .btn-arrow,
   .btn-lift,
   .card-lift,
   .rule-row,
@@ -380,15 +363,19 @@ h3 {
   .nav-link::after {
     transition-duration: 0.01ms;
   }
+  .btn:hover .btn-arrow,
+  .btn:hover .btn-arrow-diagonal,
+  .btn-lift:hover,
+  .card-lift:hover,
+  .rule-row:hover,
+  .plate-icon,
+  .group:hover .plate-icon {
+    transform: none;
+  }
   .line-inner,
   .rise {
     opacity: 1;
     transform: none;
-    animation: none;
-  }
-  .scribble-path {
-    stroke-dashoffset: 0;
-    opacity: 1;
     animation: none;
   }
   .marquee-track {

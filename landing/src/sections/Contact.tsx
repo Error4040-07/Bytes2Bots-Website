@@ -11,7 +11,7 @@ export function Contact() {
   return (
     <section id="contact" className={`${container} scroll-mt-24 border-t border-line py-16 sm:py-24`}>
       <SectionHeading
-        index="04"
+        index="03"
         eyebrow="Contact"
         title="Talk to the organisers."
       />

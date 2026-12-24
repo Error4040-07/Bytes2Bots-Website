@@ -4,9 +4,10 @@
 export const site = {
   name: "Bytes2Bots",
   eyebrow: "College Robotics Challenge",
-  edition: "[Edition, dates]",
+  host: "IEEE RAS, LNMIIT",
+  fest: "Plinth Fest",
   description:
-    "A two-round college robotics challenge. First, your team takes a timed quiz. Then the teams that qualify get hands-on: design, build, and run a robot.",
+    "Bytes2Bots is a two-round college robotics challenge hosted by IEEE RAS at LNMIIT. First, your team takes a timed quiz. Then the teams that qualify get hands-on: design, build, and run a robot.",
 };
 
 export const routes = {
@@ -17,7 +18,6 @@ export const routes = {
 export const navLinks = [
   { label: "Format", href: "#format" },
   { label: "Rules", href: "#rules" },
-  { label: "Photos", href: "#photos" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -25,6 +25,7 @@ export const heroMeta = [
   { label: "Format", value: "2 rounds" },
   { label: "Round 01", value: "The Quiz" },
   { label: "Round 02", value: "Build & Run" },
+  { label: "Host", value: "IEEE RAS, LNMIIT" },
   { label: "Team size", value: "[TBD]" },
 ];
 
@@ -50,10 +51,28 @@ export const rounds = [
       "Qualified teams design and build their robot to the brief, then put it to work on the arena task.",
     specs: [
       { label: "Build session", value: "[TBD]" },
-      { label: "Arena task", value: "[Brief TBD]" },
+      { label: "Categories", value: "Car · Line Follower · 3 DOF Arm" },
       { label: "Judging", value: "[TBD]" },
     ],
     dark: true,
+  },
+];
+
+export const categories = [
+  {
+    index: "01",
+    name: "Car",
+    text: "A wheeled robot, designed and built by your team to perform on the Round 02 task.",
+  },
+  {
+    index: "02",
+    name: "Line Follower",
+    text: "A robot that follows a marked line using its sensors.",
+  },
+  {
+    index: "03",
+    name: "3 DOF Arm",
+    text: "A robotic arm with three degrees of freedom across its base, shoulder and elbow joints.",
   },
 ];
 
@@ -94,5 +113,5 @@ export const photos = [
 export const contacts = [
   { label: "Email", value: "[Contact email]", kind: "email" },
   { label: "Phone", value: "[Contact number]", kind: "phone" },
-  { label: "Venue", value: "[College or venue address]", kind: "venue" },
+  { label: "Venue", value: "LNMIIT", kind: "venue" },
 ] as const;

@@ -25,7 +25,7 @@ export function PhotoPlate() {
         ))}
 
         <span className="absolute top-5 left-1/2 -translate-x-1/2 font-mono text-[11px] font-medium tracking-[0.04em] whitespace-nowrap text-faint uppercase sm:left-6 sm:translate-x-0">
-          Fig. 01 — Previous edition
+          Fig. 01 — Event photography
         </span>
 
         <span className="flex flex-col items-center gap-3 px-6 text-center">
@@ -36,15 +36,15 @@ export function PhotoPlate() {
             Event photo goes here
           </span>
           <span className="max-w-xs text-sm leading-relaxed text-pretty text-muted">
-            Drop in the best frame from the workshop floor — real photography,
-            not a render.
+            Shots from Round 02 will land here — real photography, not a
+            render.
           </span>
         </span>
       </div>
 
       <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-5 py-4">
         <span className="text-sm text-muted">
-          Round 02 in action — teams building to the brief.
+          Frames from the floor will land here.
         </span>
         <span className="font-mono text-[11px] font-medium tracking-[0.04em] text-faint uppercase">
           1600 × 900 recommended
