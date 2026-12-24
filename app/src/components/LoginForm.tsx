@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
+import { signInWithGoogleForIdToken } from "../lib/firebase-client";
 
 interface SessionUser {
   uid: string;
@@ -22,6 +23,7 @@ export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [adminSubmitting, setAdminSubmitting] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [session, setSession] = useState<SessionUser | null>(null);
@@ -95,11 +97,61 @@ export function LoginForm() {
 
       setPassword("");
       setSession(data.user);
-      // Replace with router.push("/portal") once the quiz portal route exists.
     } catch {
       setError("Network error. Please try again.");
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  async function handleAdminGoogleLogin() {
+    setError(null);
+    setAdminSubmitting(true);
+    try {
+      const idToken = await signInWithGoogleForIdToken();
+      const res = await fetch("/api/auth/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ idToken }),
+      });
+
+      const data = (await res.json().catch(() => null)) as {
+        user?: SessionUser;
+        error?: string;
+      } | null;
+
+      if (!res.ok || !data?.user) {
+        setError(data?.error ?? "Admin sign-in failed. Please try again.");
+        return;
+      }
+
+      setPassword("");
+      setSession(data.user);
+    } catch (err) {
+      const code =
+        typeof err === "object" && err !== null && "code" in err
+          ? String((err as { code?: unknown }).code)
+          : undefined;
+      if (
+        code === "auth/popup-closed-by-user" ||
+        code === "auth/cancelled-popup-request"
+      ) {
+        return;
+      }
+      if (code === "auth/popup-blocked") {
+        setError("Popup blocked. Allow popups for localhost and try again.");
+        return;
+      }
+      if (code === "auth/unauthorized-domain") {
+        setError("This domain is not authorized in Firebase Auth settings.");
+        return;
+      }
+      setError(
+        err instanceof Error ? err.message : "Google sign-in failed."
+      );
+    } finally {
+      setAdminSubmitting(false);
     }
   }
 
@@ -125,9 +177,17 @@ export function LoginForm() {
 
   if (checkingSession) {
     return (
-      <p className="py-4 text-sm text-zinc-600 dark:text-zinc-400">
-        Checking session...
-      </p>
+      <div className="space-y-4 animate-pulse" aria-label="Checking session">
+        <div className="space-y-2">
+          <div className="h-4 w-24 rounded bg-zinc-200 dark:bg-zinc-800" />
+          <div className="h-11 w-full rounded-md bg-zinc-200 dark:bg-zinc-800" />
+        </div>
+        <div className="space-y-2">
+          <div className="h-4 w-20 rounded bg-zinc-200 dark:bg-zinc-800" />
+          <div className="h-11 w-full rounded-md bg-zinc-200 dark:bg-zinc-800" />
+        </div>
+        <div className="h-11 w-full rounded-md bg-zinc-200 dark:bg-zinc-800" />
+      </div>
     );
   }
 
@@ -267,7 +327,7 @@ export function LoginForm() {
 
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || adminSubmitting}
           className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md bg-zinc-900 px-5 text-sm font-medium text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
         >
           {submitting ? "Logging in..." : "Log in"}
@@ -285,16 +345,25 @@ export function LoginForm() {
         </Link>
       </p>
 
-      <div className="rounded-md border border-dashed border-zinc-300 bg-zinc-50 p-4 text-sm text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-400">
-        <p className="font-medium text-zinc-900 dark:text-zinc-100">
+      <div className="rounded-md border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
           Admin login
         </p>
-        <p className="mt-1">
-          OAuth sign-in placeholder — provider and role mapping pending
-          confirmation. Backend endpoint{" "}
-          <code className="text-xs">/api/auth/admin/session</code> is ready.
+        <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+          Sign in with an authorized Google account.
         </p>
+        <button
+          type="button"
+          onClick={handleAdminGoogleLogin}
+          disabled={adminSubmitting || submitting}
+          className="mt-3 inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-md border border-zinc-300 bg-white px-5 text-sm font-medium text-zinc-900 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-800"
+        >
+          {adminSubmitting
+            ? "Signing in with Google..."
+            : "Continue with Google"}
+        </button>
       </div>
     </div>
   );
 }
+
