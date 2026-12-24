@@ -11,14 +11,12 @@
   --line: #e3e1d8;
   --line-strong: #cfccbf;
   --accent: #2563eb;
-  --accent-hover: #1d4ed8;
   --accent-bright: #7db4ff;
   --on-accent: #ffffff;
   --coal: #15171a;
   --coal-line: #2b2e33;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @theme inline {
@@ -31,7 +29,6 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
   --color-accent-bright: var(--accent-bright);
   --color-on-accent: var(--on-accent);
   --color-coal: var(--coal);
@@ -345,6 +342,16 @@ h3 {
 @media (hover: hover) and (pointer: fine) {
   .group:hover .plate-icon {
     transform: translateY(-4px);
+  }
+}
+
+/* No-JS fallback: scroll reveals depend on IntersectionObserver, so show
+   everything immediately when scripting is unavailable */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

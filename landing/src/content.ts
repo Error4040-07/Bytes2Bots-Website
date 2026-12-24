@@ -103,13 +103,6 @@ export const rules = [
   { title: "What to bring", value: "[Laptops, kits, tools, ID]" },
 ];
 
-export const photos = [
-  { label: "Photo 01", note: "Add image" },
-  { label: "Photo 02", note: "Add image" },
-  { label: "Photo 03", note: "Add image" },
-  { label: "Photo 04", note: "Add image" },
-];
-
 export const contacts = [
   { label: "Email", value: "[Contact email]", kind: "email" },
   { label: "Phone", value: "[Contact number]", kind: "phone" },
