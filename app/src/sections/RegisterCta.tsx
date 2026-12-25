@@ -12,7 +12,7 @@ export function RegisterCta() {
           className="overflow-hidden rounded-3xl border border-coal-line bg-coal px-6 py-12 text-paper sm:px-10 sm:py-16"
           style={{
             backgroundImage:
-              "radial-gradient(ellipse at top right, rgba(59, 130, 246, 0.18), transparent 58%)",
+              "radial-gradient(ellipse at top right, rgba(34, 197, 94, 0.18), transparent 58%)",
           }}
         >
           <p className="font-mono text-[11px] font-medium tracking-[0.08em] text-white/60 uppercase">

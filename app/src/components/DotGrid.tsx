@@ -7,7 +7,7 @@ const RADIUS = 132;
 
 /**
  * Dot grid that reacts to the cursor: dots near the pointer grow and turn
- * blue with a smooth falloff. The render loop runs only while the hero is
+ * green with a smooth falloff. The render loop runs only while the hero is
  * on screen and the grid hasn't settled. Reduced-motion users get a static
  * grid drawn once.
  */
@@ -86,7 +86,7 @@ export function DotGrid() {
 
           ctx.fillStyle =
             inf > 0.02
-              ? `rgba(37, 99, 235, ${(0.16 + inf * 0.6).toFixed(3)})`
+              ? `rgba(22, 163, 74, ${(0.16 + inf * 0.6).toFixed(3)})`
               : "rgba(23, 26, 29, 0.16)";
           ctx.beginPath();
           ctx.arc(x, y, 1.1 + inf * 1.8, 0, Math.PI * 2);

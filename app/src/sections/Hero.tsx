@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { heroMeta, routes, site } from "@/content";
 import { DotGrid } from "@/components/DotGrid";
+import { HeroBoards } from "@/components/HeroBoards";
 import { PhotoPlate } from "@/components/PhotoPlate";
 import { ArrowRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
@@ -9,10 +10,12 @@ import { accentBtn, container, ghostBtn } from "@/components/styles";
 
 export function Hero() {
   return (
-    <section className={`${container} relative pt-16 pb-16 text-center sm:pt-24 sm:pb-20`}>
+    <section className={`${container} relative pt-20 pb-20 text-center sm:pt-32 sm:pb-24`}>
       <DotGrid />
       <div className="relative">
-      <h1 className="text-[54px] leading-[0.95] font-extrabold tracking-[-0.02em] sm:text-7xl lg:text-[92px]">
+      <div className="relative">
+      <HeroBoards />
+      <h1 className="relative text-[54px] leading-[0.95] font-extrabold tracking-[-0.02em] sm:text-7xl lg:text-[92px]">
         <span className="line-mask">
           <span
             className="line-inner"
@@ -31,7 +34,7 @@ export function Hero() {
               className="bg-clip-text text-transparent"
               style={{
                 backgroundImage:
-                  "linear-gradient(0deg, rgb(29, 78, 216) 0%, rgb(59, 130, 246) 100%)",
+                  "linear-gradient(0deg, rgb(21, 128, 61) 0%, rgb(22, 163, 74) 100%)",
               }}
             >
               build
@@ -42,14 +45,14 @@ export function Hero() {
       </h1>
 
       <p
-        className="rise mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-balance text-muted sm:text-xl"
+        className="rise relative mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-balance text-muted sm:text-xl"
         style={{ "--rise-delay": "380ms" } as CSSProperties}
       >
         {site.description}
       </p>
 
       <div
-        className="rise mt-9 flex flex-wrap items-center justify-center gap-3"
+        className="rise relative mt-9 flex flex-wrap items-center justify-center gap-3"
         style={{ "--rise-delay": "500ms" } as CSSProperties}
       >
         <Link href={routes.register} prefetch={false} className={accentBtn}>
@@ -60,9 +63,10 @@ export function Hero() {
           Log in
         </Link>
       </div>
+      </div>
 
       <div
-        className="rise mx-auto mt-14 max-w-5xl"
+        className="rise mx-auto mt-20 max-w-5xl sm:mt-24"
         style={{ "--rise-delay": "620ms" } as CSSProperties}
       >
         <PhotoPlate />
@@ -71,7 +75,7 @@ export function Hero() {
       <Reveal delay={120}>
         <div
           role="img"
-          className="marquee mt-16 overflow-hidden border-y border-line py-5"
+          className="marquee mt-20 overflow-hidden border-y border-line py-5"
           aria-label="Format: 2 rounds. Round 01, The Quiz. Round 02, Build and Run. Hosted by IEEE RAS, LNMIIT. Team size to be determined."
         >
           <div className="marquee-track flex w-max items-center">

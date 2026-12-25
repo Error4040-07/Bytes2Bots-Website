@@ -6,7 +6,7 @@ export function LogoMark({ className = "h-7 w-7" }: IconProps) {
       <rect width="28" height="28" rx="7" fill="currentColor" />
       <circle cx="9" cy="14" r="2.4" fill="#f7f6f2" />
       <circle cx="19" cy="9" r="2.4" fill="#f7f6f2" />
-      <circle cx="19" cy="19" r="2.4" fill="#2f7df6" />
+      <circle cx="19" cy="19" r="2.8" fill="#4ade80" />
       <path
         d="M11.4 14h3.1l2.1-3.6M14.5 14l2.1 3.6"
         stroke="#f7f6f2"
