@@ -10,7 +10,8 @@ import {
   type RegistrationResult,
   type RegistrationErrorResponse,
 } from "@/lib/registration/types";
-
+type Labels = Record<string, string>;
+const difficultyLabels: Labels = { EAS: "Easy", MED: "Medium", HRD: "Hard" };
 const panel = "rounded-3xl border border-line bg-surface p-5 sm:p-8";
 const heading = "text-2xl font-bold tracking-tight";
 const grid = "grid gap-5 sm:grid-cols-2";
@@ -157,7 +158,8 @@ export function RegisterForm({ onSuccess }: Props) {
               >
                 {DIFFICULTY_OPTIONS.map((option) => (
                   <option key={option} value={option}>
-                    {option[0].toUpperCase() + option.slice(1)}
+                    {difficultyLabels[option] ??
+                      option[0].toUpperCase() + option.slice(1)}
                   </option>
                 ))}
               </select>
