@@ -26,24 +26,28 @@ const BOARDS: Board[] = [
     src: "/pngs/uno.png",
     width: 2048,
     height: 2048,
-    className: "top-1 left-0 w-24 opacity-45 sm:w-32 sm:opacity-70 lg:w-44 lg:opacity-80 xl:top-[1%] xl:left-[1%] xl:w-64 xl:opacity-100",
+    className:
+      "top-1 left-0 w-24 opacity-45 sm:w-32 sm:opacity-70 lg:w-44 lg:opacity-80 xl:top-[1%] xl:left-[1%] xl:w-64 xl:opacity-100",
     rotate: -8,
     depth: 16,
     enterDelay: "0ms",
     floatDelay: "0s",
-    sizes: "(max-width: 640px) 112px, (max-width: 1024px) 160px, (max-width: 1280px) 208px, 256px",
+    sizes:
+      "(max-width: 640px) 112px, (max-width: 1024px) 160px, (max-width: 1280px) 208px, 256px",
     loading: "eager",
   },
   {
     src: "/pngs/pi.png",
     width: 4000,
     height: 2660,
-    className: "top-3 right-0 w-28 opacity-45 sm:w-36 sm:opacity-70 lg:w-48 lg:opacity-80 xl:-top-3 xl:right-[1%] xl:w-60 xl:opacity-100",
+    className:
+      "top-3 right-0 w-28 opacity-45 sm:w-36 sm:opacity-70 lg:w-48 lg:opacity-80 xl:-top-3 xl:right-[1%] xl:w-60 xl:opacity-100",
     rotate: 5,
     depth: 10,
     enterDelay: "60ms",
     floatDelay: "-2.5s",
-    sizes: "(max-width: 640px) 128px, (max-width: 1024px) 176px, (max-width: 1280px) 224px, 256px",
+    sizes:
+      "(max-width: 640px) 128px, (max-width: 1024px) 176px, (max-width: 1280px) 224px, 256px",
     loading: "eager",
   },
   {
@@ -100,12 +104,14 @@ export function HeroBoards() {
   useEffect(() => {
     const layer = layerRef.current;
     if (!layer) return;
-    layer.querySelectorAll<HTMLImageElement>("img[data-board]").forEach((img) => {
-      if (img.complete && img.naturalWidth > 0) {
-        const src = img.dataset.board;
-        if (src) markLoaded(src);
-      }
-    });
+    layer
+      .querySelectorAll<HTMLImageElement>("img[data-board]")
+      .forEach((img) => {
+        if (img.complete && img.naturalWidth > 0) {
+          const src = img.dataset.board;
+          if (src) markLoaded(src);
+        }
+      });
   }, []);
 
   useEffect(() => {
@@ -145,8 +151,10 @@ export function HeroBoards() {
       const steps = Math.max(1, Math.ceil(frameMs / 8.33));
       const dt = frameMs / steps / 1000;
       for (let s = 0; s < steps; s++) {
-        velocity.x += (STIFFNESS * (target.x - current.x) - DAMPING * velocity.x) * dt;
-        velocity.y += (STIFFNESS * (target.y - current.y) - DAMPING * velocity.y) * dt;
+        velocity.x +=
+          (STIFFNESS * (target.x - current.x) - DAMPING * velocity.x) * dt;
+        velocity.y +=
+          (STIFFNESS * (target.y - current.y) - DAMPING * velocity.y) * dt;
         current.x += velocity.x * dt;
         current.y += velocity.y * dt;
       }
@@ -187,7 +195,9 @@ export function HeroBoards() {
       kick();
     };
 
-    surface.addEventListener("pointermove", onMove as EventListener, { passive: true });
+    surface.addEventListener("pointermove", onMove as EventListener, {
+      passive: true,
+    });
     surface.addEventListener("pointerleave", onLeave as EventListener);
 
     const observer = new IntersectionObserver(
@@ -216,7 +226,11 @@ export function HeroBoards() {
   }, []);
 
   return (
-    <div ref={layerRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
+    <div
+      ref={layerRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0"
+    >
       {BOARDS.map((board, i) => (
         <span
           key={board.src}
@@ -233,7 +247,10 @@ export function HeroBoards() {
               className={`board-enter block ${loaded.has(board.src) ? "is-in" : ""}`}
               style={{ animationDelay: board.enterDelay }}
             >
-              <span className="board-float block" style={{ animationDelay: board.floatDelay }}>
+              <span
+                className="board-float block"
+                style={{ animationDelay: board.floatDelay }}
+              >
                 <Image
                   src={board.src}
                   alt=""

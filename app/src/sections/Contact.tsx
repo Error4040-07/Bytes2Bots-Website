@@ -9,7 +9,10 @@ const contactIcons = { email: MailIcon, phone: PhoneIcon, venue: PinIcon };
 
 export function Contact() {
   return (
-    <section id="contact" className={`${container} scroll-mt-24 border-t border-line py-16 sm:py-24`}>
+    <section
+      id="contact"
+      className={`${container} scroll-mt-24 border-t border-line py-16 sm:py-24`}
+    >
       <SectionHeading
         index="03"
         eyebrow="Contact"

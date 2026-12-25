@@ -34,7 +34,7 @@ export async function resolveAdminRole(
     .get();
   if (!snapshot.exists) return null;
 
-  const data= snapshot.data();
+  const data = snapshot.data();
   if (!data || data.active === false) return null;
 
   return isAdminRole(data.role) ? data.role : null;

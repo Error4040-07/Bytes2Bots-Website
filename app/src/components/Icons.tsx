@@ -2,7 +2,12 @@ type IconProps = { className?: string };
 
 export function LogoMark({ className = "h-7 w-7" }: IconProps) {
   return (
-    <svg viewBox="0 0 28 28" fill="none" className={className} aria-hidden="true">
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
       <rect width="28" height="28" rx="7" fill="currentColor" />
       <circle cx="9" cy="14" r="2.4" fill="#f7f6f2" />
       <circle cx="19" cy="9" r="2.4" fill="#f7f6f2" />

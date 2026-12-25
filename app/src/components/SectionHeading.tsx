@@ -7,7 +7,12 @@ type SectionHeadingProps = {
   intro?: string;
 };
 
-export function SectionHeading({ index, eyebrow, title, intro }: SectionHeadingProps) {
+export function SectionHeading({
+  index,
+  eyebrow,
+  title,
+  intro,
+}: SectionHeadingProps) {
   return (
     <Reveal>
       <p className="flex items-center gap-3 font-mono text-[11px] font-medium tracking-[0.08em] text-muted uppercase">
@@ -19,7 +24,9 @@ export function SectionHeading({ index, eyebrow, title, intro }: SectionHeadingP
         {title}
       </h2>
       {intro ? (
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-muted">
+          {intro}
+        </p>
       ) : null}
     </Reveal>
   );

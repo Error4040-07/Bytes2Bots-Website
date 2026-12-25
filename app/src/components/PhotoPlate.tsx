@@ -36,8 +36,7 @@ export function PhotoPlate() {
             Event photo goes here
           </span>
           <span className="max-w-xs text-sm leading-relaxed text-pretty text-muted">
-            Shots from Round 02 will land here — real photography, not a
-            render.
+            Shots from Round 02 will land here — real photography, not a render.
           </span>
         </span>
       </div>

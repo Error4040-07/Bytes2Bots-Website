@@ -22,20 +22,20 @@ npm run build
 
 ## Where things live
 
-| What | Where |
-| --- | --- |
-| All event copy (name, rounds, rules, contacts, categories) | `src/content.ts` |
-| Page composition (section order) | `src/app/page.tsx` |
-| Sections | `src/sections/` — Hero, Format, Rules, RegisterCta, Contact |
-| Shared components | `src/components/` — Header, Footer, DotGrid, PhotoPlate, Reveal, SectionHeading, CopyControl, Icons |
-| Login UI | `src/components/LoginForm.tsx`, `src/app/login/page.tsx` |
-| Auth API routes (participant + admin OAuth) | `src/app/api/auth/` |
-| Server auth/session/roles + Firebase Admin | `src/lib/auth/`, `src/lib/firebase/admin.ts`, `src/lib/env.ts` |
-| Firebase client (admin Google popup) | `src/lib/firebase-client.ts` |
-| Firestore rules | `firestore.rules` |
-| Design tokens (colours, easings) + motion CSS | `src/app/globals.css` |
-| Shared class strings (container, buttons) | `src/components/styles.ts` |
-| Fonts (Inter body, Roboto headings/nav, JetBrains Mono labels) | `src/app/layout.tsx` |
+| What                                                           | Where                                                                                               |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| All event copy (name, rounds, rules, contacts, categories)     | `src/content.ts`                                                                                    |
+| Page composition (section order)                               | `src/app/page.tsx`                                                                                  |
+| Sections                                                       | `src/sections/` — Hero, Format, Rules, RegisterCta, Contact                                         |
+| Shared components                                              | `src/components/` — Header, Footer, DotGrid, PhotoPlate, Reveal, SectionHeading, CopyControl, Icons |
+| Login UI                                                       | `src/components/LoginForm.tsx`, `src/app/login/page.tsx`                                            |
+| Auth API routes (participant + admin OAuth)                    | `src/app/api/auth/`                                                                                 |
+| Server auth/session/roles + Firebase Admin                     | `src/lib/auth/`, `src/lib/firebase/admin.ts`, `src/lib/env.ts`                                      |
+| Firebase client (admin Google popup)                           | `src/lib/firebase-client.ts`                                                                        |
+| Firestore rules                                                | `firestore.rules`                                                                                   |
+| Design tokens (colours, easings) + motion CSS                  | `src/app/globals.css`                                                                               |
+| Shared class strings (container, buttons)                      | `src/components/styles.ts`                                                                          |
+| Fonts (Inter body, Roboto headings/nav, JetBrains Mono labels) | `src/app/layout.tsx`                                                                                |
 
 Routes: `/` is the landing page and `/login` is the real participant/admin
 login. The CTAs also point at `/register`, which is not implemented yet

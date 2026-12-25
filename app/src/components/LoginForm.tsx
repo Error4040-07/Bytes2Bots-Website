@@ -147,9 +147,7 @@ export function LoginForm() {
         setError("This domain is not authorized in Firebase Auth settings.");
         return;
       }
-      setError(
-        err instanceof Error ? err.message : "Google sign-in failed."
-      );
+      setError(err instanceof Error ? err.message : "Google sign-in failed.");
     } finally {
       setAdminSubmitting(false);
     }
@@ -366,4 +364,3 @@ export function LoginForm() {
     </div>
   );
 }
-
