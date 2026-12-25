@@ -97,8 +97,14 @@ export const steps = [
 export const rules = [
   { title: "Eligibility", value: "[Who can enter — courses, years, colleges]" },
   { title: "Team size", value: "[Min / max members per team]" },
-  { title: "Round format", value: "[Question count, time limits, build duration]" },
-  { title: "Scoring & tie-breaks", value: "[How ranking is decided in each round]" },
+  {
+    title: "Round format",
+    value: "[Question count, time limits, build duration]",
+  },
+  {
+    title: "Scoring & tie-breaks",
+    value: "[How ranking is decided in each round]",
+  },
   { title: "Fair play", value: "[Outside help, code reuse, disqualification]" },
   { title: "What to bring", value: "[Laptops, kits, tools, ID]" },
 ];

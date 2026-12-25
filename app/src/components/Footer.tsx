@@ -8,7 +8,9 @@ export function Footer() {
         className={`${container} flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between`}
       >
         <div>
-          <p className="font-display text-base font-extrabold tracking-tight">{site.name}</p>
+          <p className="font-display text-base font-extrabold tracking-tight">
+            {site.name}
+          </p>
           <p className="mt-1 font-mono text-[11px] font-medium tracking-[0.04em] text-faint uppercase">
             {site.host} · {site.fest}
           </p>
@@ -24,7 +26,9 @@ export function Footer() {
             </a>
           ))}
         </nav>
-        <p className="text-sm text-faint">© {site.name}. All rights reserved.</p>
+        <p className="text-sm text-faint">
+          © {site.name}. All rights reserved.
+        </p>
       </div>
     </footer>
   );

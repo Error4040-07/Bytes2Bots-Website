@@ -6,7 +6,10 @@ import { accentBtn, container, ghostBtnDark } from "@/components/styles";
 
 export function RegisterCta() {
   return (
-    <section className={`${container} pb-16 sm:pb-24`} aria-labelledby="register-heading">
+    <section
+      className={`${container} pb-16 sm:pb-24`}
+      aria-labelledby="register-heading"
+    >
       <Reveal>
         <div
           className="overflow-hidden rounded-3xl border border-coal-line bg-coal px-6 py-12 text-paper sm:px-10 sm:py-16"
@@ -28,7 +31,9 @@ export function RegisterCta() {
           <ol className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-6">
             {steps.map((step) => (
               <li key={step.index} className="border-t border-coal-line pt-5">
-                <p className="font-display text-sm font-bold text-accent-bright tabular-nums">{step.index}</p>
+                <p className="font-display text-sm font-bold text-accent-bright tabular-nums">
+                  {step.index}
+                </p>
                 <h3 className="mt-2.5 text-lg font-bold tracking-tight">
                   {step.title}
                 </h3>

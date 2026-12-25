@@ -5,7 +5,10 @@ import { container } from "@/components/styles";
 
 export function Rules() {
   return (
-    <section id="rules" className={`${container} scroll-mt-24 border-t border-line py-16 sm:py-24`}>
+    <section
+      id="rules"
+      className={`${container} scroll-mt-24 border-t border-line py-16 sm:py-24`}
+    >
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionHeading

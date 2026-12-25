@@ -30,4 +30,3 @@ export async function signInWithGoogleForIdToken(): Promise<string> {
     await signOut(auth).catch(() => {});
   }
 }
-

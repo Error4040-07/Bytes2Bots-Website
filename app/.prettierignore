@@ -1,0 +1,19 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+
+# next.js
+.next
+out
+build
+
+# misc
+coverage
+*.tsbuildinfo
+next-env.d.ts
+bun.lock
+bun.lockb
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
